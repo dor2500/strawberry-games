@@ -24,7 +24,7 @@
       o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02);
     } catch {}
   }
-  window.bananaSound = beep;
+  window.sfx = beep;
 
   // ---------- toasts ----------
   function toast(msg) {
@@ -33,12 +33,12 @@
     $("#toasts").appendChild(el);
     setTimeout(() => el.remove(), 3500);
   }
-  window.bananaToast = toast;
+  window.siteToast = toast;
 
-  // ---------- banana counter + achievements ----------
+  // ---------- strawberry counter + achievements ----------
   let peels = store.get("peels", 0);
   const peelEl = $("#peelCount");
-  const goals = { 10: "🏅 10 בננות! קוף מתחיל", 50: "🥈 50 בננות! קוף מקצועי", 100: "🥇 100 בננות! מלך הג׳ונגל", 250: "👑 250 בננות! קוף אגדי", 500: "🚀 500 בננות. אולי כדאי לשחק במשחקים?" };
+  const goals = { 10: "🏅 10 תותים! קוף מתחיל", 50: "🥈 50 תותים! קוף מקצועי", 100: "🥇 100 תותים! מלך הג׳ונגל", 250: "👑 250 תותים! קוף אגדי", 500: "🚀 500 תותים. אולי כדאי לשחק במשחקים?" };
   peelEl.textContent = peels;
   function addPeel(n = 1, x, y) {
     for (let i = 0; i < n; i++) {
@@ -49,10 +49,10 @@
     if (x != null) burst(x, y, Math.min(8, 3 + n));
   }
   window.addPeel = addPeel;
-  function burst(x, y, count = 6, ch = "🍌") {
+  function burst(x, y, count = 6, ch = "🍓") {
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
-      s.className = "pop-banana"; s.textContent = ch;
+      s.className = "pop-icon"; s.textContent = ch;
       const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90;
       s.style.left = x - 12 + "px"; s.style.top = y - 12 + "px";
       s.style.setProperty("--dx", Math.cos(a) * d + "px");
@@ -61,16 +61,16 @@
       document.body.appendChild(s); setTimeout(() => s.remove(), 950);
     }
   }
-  const clickBanana = (e) => { e.preventDefault(); addPeel(1, e.clientX, e.clientY); beep(300 + Math.random() * 500, .07, "square", .04); rain.boost(4); };
-  $("#bigBanana").addEventListener("click", clickBanana);
-  $("#logoBtn").addEventListener("click", clickBanana);
+  const clickIcon = (e) => { e.preventDefault(); addPeel(1, e.clientX, e.clientY); beep(300 + Math.random() * 500, .07, "square", .04); rain.boost(4); };
+  $("#bigIcon").addEventListener("click", clickIcon);
+  $("#logoBtn").addEventListener("click", clickIcon);
 
-  // ---------- falling banana background ----------
+  // ---------- falling strawberry background ----------
   const rain = (() => {
     const c = $("#rain"), ctx = c.getContext("2d");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W, H, items = [], mx = -999, my = -999, party = false;
-    const icons = ["🍌", "🍌", "🍌", "🍃", "🌴"];
+    const icons = ["🍓", "🍓", "🍓", "🍃", "🌿", "🌸"];
     const resize = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; };
     resize(); addEventListener("resize", resize);
     addEventListener("pointermove", (e) => { mx = e.clientX * devicePixelRatio; my = e.clientY * devicePixelRatio; });
@@ -107,7 +107,7 @@
 
   // ---------- filters ----------
   const CATS = [
-    ["all", "🍌 הכול"], ["play", "▶ שחקו עכשיו"], ["mod", "🗣️ מודים בעברית"],
+    ["all", "🍓 הכול"], ["play", "▶ שחקו עכשיו"], ["mod", "🗣️ מודים בעברית"],
     ["original", "✨ מקוריים"], ["retro", "👾 רטרו"], ["fav", "❤️ מועדפים"],
   ];
   let favs = new Set(store.get("favs", []));
@@ -238,7 +238,7 @@
   tr.addEventListener("click", (e) => { if (e.target === tr) tr.close(); });
   tr.addEventListener("close", () => tv.pause());
 
-  // ---------- banana roulette (slot machine) ----------
+  // ---------- strawberry roulette (slot machine) ----------
   let spinning = false;
   $("#spinBtn").onclick = () => {
     if (spinning) return; spinning = true;
@@ -275,7 +275,7 @@
       kpos = 0;
       const on = !document.body.classList.contains("party");
       document.body.classList.toggle("party", on); rain.party(on);
-      toast(on ? "🍌🍌 מצב בננה מטורפת הופעל! 🍌🍌" : "מצב בננה מטורפת כבוי");
+      toast(on ? "🍓🍓 מצב תות מטורף הופעל! 🍓🍓" : "מצב תות מטורף כבוי");
       [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .15, "square", .05), i * 110));
       return;
     }

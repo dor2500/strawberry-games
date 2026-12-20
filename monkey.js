@@ -1,17 +1,17 @@
-// קוף הבננות: משחק קטן ומקורי לאתר
+// קוף התותים: משחק קטן ומקורי לאתר
 (() => {
   const c = document.getElementById("mk"), ctx = c.getContext("2d");
   const W = c.width, H = c.height;
   const ov = document.getElementById("mkOverlay"), sub = document.getElementById("mkSub"), bestEl = document.getElementById("bestScore");
-  const snd = (...a) => window.bananaSound && window.bananaSound(...a);
+  const snd = (...a) => window.sfx && window.sfx(...a);
   let best = +(localStorage.getItem("bg:best") || 0); bestEl.textContent = best;
 
   const TYPES = [
-    { ch: "🍌", pts: 1, w: 60 },
-    { ch: "🍌", pts: 5, w: 6, gold: true },
-    { ch: "🍌", pts: 3, w: 10, bunch: true },
+    { ch: "🍓", pts: 1, w: 60 },
+    { ch: "🍓", pts: 5, w: 6, gold: true },
+    { ch: "🍓", pts: 3, w: 10, bunch: true },
     { ch: "🥥", bad: true, w: 16 },
-    { ch: "🍌", bad: true, rotten: true, w: 10 },
+    { ch: "🍓", bad: true, rotten: true, w: 10 },
   ];
   const pickType = () => { let r = Math.random() * TYPES.reduce((s, t) => s + t.w, 0); for (const t of TYPES) if ((r -= t.w) < 0) return t; return TYPES[0]; };
 
@@ -50,7 +50,7 @@
           st.combo++;
           const mult = st.combo >= 15 ? 3 : st.combo >= 6 ? 2 : 1, pts = it.pts * mult;
           st.score += pts; st.face = it.gold ? "🤩" : "😋"; st.faceT = 25;
-          pop(it.x, it.y, null, 10, it.gold ? "#ffe066" : "#ffd23f");
+          pop(it.x, it.y, null, 10, it.gold ? "#ffe066" : "#ff5d7a");
           st.parts.push({ x: it.x, y: it.y - 10, vx: 0, vy: -1.2, life: 45, txt: "+" + pts });
           snd(it.gold ? 1046 : 520 + Math.min(st.combo, 20) * 25, .08, "square", .05);
           if (window.addPeel) window.addPeel(1);
@@ -93,7 +93,7 @@
     ctx.font = "62px serif"; ctx.fillText(st.face, 0, 0); ctx.restore();
     for (const p of st.parts) {
       ctx.globalAlpha = Math.max(0, p.life / 40);
-      if (p.txt) { ctx.font = "bold 24px Rubik, sans-serif"; ctx.fillStyle = "#ffd23f"; ctx.fillText(p.txt, p.x, p.y); }
+      if (p.txt) { ctx.font = "bold 24px Rubik, sans-serif"; ctx.fillStyle = "#ff5d7a"; ctx.fillText(p.txt, p.x, p.y); }
       else if (p.ch) { ctx.font = "26px serif"; ctx.fillText(p.ch, p.x, p.y); }
       else { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); }
     }
@@ -101,9 +101,9 @@
     // HUD
     ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(0, 0, W, 46);
     ctx.font = "bold 22px Rubik, sans-serif"; ctx.fillStyle = "#fbf3dc";
-    ctx.textAlign = "right"; ctx.fillText("🍌 " + st.score, W - 14, 24);
+    ctx.textAlign = "right"; ctx.fillText("🍓 " + st.score, W - 14, 24);
     ctx.textAlign = "left"; ctx.fillText("❤️".repeat(Math.max(0, st.lives)) + "🖤".repeat(3 - Math.max(0, st.lives)), 12, 24);
-    if (st.combo >= 6) { ctx.textAlign = "center"; ctx.fillStyle = st.combo >= 15 ? "#ff7a3d" : "#ffd23f"; ctx.fillText((st.combo >= 15 ? "🔥 x3" : "🔥 x2") + "  רצף " + st.combo, W / 2, 24); }
+    if (st.combo >= 6) { ctx.textAlign = "center"; ctx.fillStyle = st.combo >= 15 ? "#ff7a3d" : "#ff5d7a"; ctx.fillText((st.combo >= 15 ? "🔥 x3" : "🔥 x2") + "  רצף " + st.combo, W / 2, 24); }
     if (st.flash > 0) { ctx.fillStyle = `rgba(255,60,60,${st.flash * .35})`; ctx.fillRect(0, 0, W, H); }
     if (st.paused) { ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "bold 36px Rubik"; ctx.fillText("השהיה", W / 2, H / 2); }
     ctx.restore();
@@ -123,7 +123,7 @@
   function end() {
     st.over = true; window.monkeyPlaying = false; draw();
     const rec = st.score > best;
-    if (rec) { best = st.score; localStorage.setItem("bg:best", best); bestEl.textContent = best; window.bananaToast && window.bananaToast("🏆 שיא חדש בקוף הבננות: " + best); }
+    if (rec) { best = st.score; localStorage.setItem("bg:best", best); bestEl.textContent = best; window.siteToast && window.siteToast("🏆 שיא חדש בקוף התותים: " + best); }
     sub.innerHTML = `${rec ? "🏆 שיא חדש! " : ""}אספתם <b>${st.score}</b> נקודות`;
     document.getElementById("mkStart").textContent = "↻ עוד סיבוב";
     ov.hidden = false;

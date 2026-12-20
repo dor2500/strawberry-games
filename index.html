@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>משחקי הבננה</title>
+<title>משחקי התות</title>
 <meta name="description" content="כל המשחקים והמודים של dor2500 במקום אחד: משחקים בדפדפן, מודים בעברית, רטרו ומקוריים.">
-<meta property="og:title" content="משחקי הבננה 🍌">
+<meta property="og:title" content="משחקי התות 🍓">
 <meta property="og:description" content="כל המשחקים והמודים של dor2500 במקום אחד.">
-<meta property="og:image" content="https://dor2500.github.io/banana-games/img/og.jpg">
-<meta name="theme-color" content="#16120a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+<meta property="og:image" content="https://dor2500.github.io/strawberry-games/img/og.jpg">
+<meta name="theme-color" content="#170a0e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
@@ -19,14 +19,14 @@
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <header class="top">
-  <a class="brand" href="#" id="logoBtn" title="לחצו על הבננה">
-    <span class="brand-banana">🍌</span>
-    <span>משחקי הבננה</span>
+  <a class="brand" href="#" id="logoBtn" title="לחצו על התות">
+    <span class="brand-icon">🍓</span>
+    <span>משחקי התות</span>
   </a>
   <nav>
     <a href="#games">משחקים</a>
-    <a href="#monkey">קוף הבננות</a>
-    <span class="peels" title="בננות שנאספו באתר">🍌 <b id="peelCount">0</b></span>
+    <a href="#monkey">קוף התותים</a>
+    <span class="peels" title="תותים שנאספו באתר">🍓 <b id="peelCount">0</b></span>
     <button class="icon-btn" id="muteBtn" aria-label="השתק צלילים" title="צלילים">🔊</button>
   </nav>
 </header>
@@ -34,12 +34,12 @@
 <section class="hero">
   <div class="hero-text">
     <p class="kicker">הארקייד של dor2500</p>
-    <h1><span class="t1">משחקי</span> <span class="t2">הבננה</span></h1>
+    <h1><span class="t1">משחקי</span> <span class="t2">התות</span></h1>
     <p class="lead">כל המשחקים שבניתי, תרגמתי לעברית או החזרתי לחיים ב-4K. חלק משחקים ישר מכאן, את השאר מורידים מגיטהאב.</p>
     <div class="hero-cta">
-      <button class="btn btn-big" id="spinBtn">🎲 בננה רולטה</button>
+      <button class="btn btn-big" id="spinBtn">🎲 רולטת התות</button>
       <button class="btn btn-ghost" id="trailerBtn">🎬 צפו בטריילר</button>
-      <a class="btn btn-ghost" href="#monkey">🐒 שחקו בקוף הבננות</a>
+      <a class="btn btn-ghost" href="#monkey">🐒 שחקו בקוף התותים</a>
     </div>
     <div class="stats">
       <div><b data-count="games">0</b><span>משחקים</span></div>
@@ -50,7 +50,7 @@
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="orbit">
-      <span class="big-banana" id="bigBanana">🍌</span>
+      <span class="big-icon" id="bigIcon">🍓</span>
     </div>
   </div>
 </section>
@@ -67,13 +67,13 @@
   </div>
   <p class="result-line" id="resultLine"></p>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>אין כאן בננות. נסו חיפוש אחר 🍌</p>
+  <p class="empty" id="empty" hidden>אין כאן תותים. נסו חיפוש אחר 🍓</p>
 </main>
 
 <section class="monkey-sec" id="monkey">
   <div class="monkey-info">
-    <h2>🐒 קוף הבננות</h2>
-    <p>משחק קטן ומקורי שנבנה במיוחד לאתר. תפסו בננות, התחמקו מקוקוסים ומבננות רקובות. בננת זהב שווה 5 נקודות, ואש ברצף מכפילה את הניקוד.</p>
+    <h2>🐒 קוף התותים</h2>
+    <p>משחק קטן ומקורי שנבנה במיוחד לאתר. תפסו תותים, התחמקו מקוקוסים ומתותים רקובים. תות זהב שווה 5 נקודות, ואש ברצף מכפילה את הניקוד.</p>
     <ul class="keys">
       <li><kbd>←</kbd><kbd>→</kbd> או <kbd>A</kbd><kbd>D</kbd> לזוז</li>
       <li>בטלפון: גוררים את האצבע</li>
@@ -84,15 +84,15 @@
   <div class="monkey-stage">
     <canvas id="mk" width="420" height="560"></canvas>
     <div class="mk-overlay" id="mkOverlay">
-      <div class="mk-title">קוף הבננות</div>
-      <div class="mk-sub" id="mkSub">תפסו כמה שיותר בננות</div>
+      <div class="mk-title">קוף התותים</div>
+      <div class="mk-sub" id="mkSub">תפסו כמה שיותר תותים</div>
       <button class="btn btn-big" id="mkStart">▶ התחל</button>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>נבנה עם 🍌 על ידי <a href="https://github.com/dor2500" target="_blank" rel="noopener">dor2500</a> · <a href="https://dor2500.github.io/">כל הפרויקטים</a></p>
+  <p>נבנה עם 🍓 על ידי <a href="https://github.com/dor2500" target="_blank" rel="noopener">dor2500</a> · <a href="https://dor2500.github.io/">כל הפרויקטים</a></p>
   <p class="fine">המודים הם מיזמי מעריצים לא רשמיים ואינם כוללים קבצי משחק. צריך עותק משלכם של המשחק המקורי.</p>
   <p class="fine secret">רמז: ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
@@ -120,7 +120,7 @@
 <div class="spin-overlay" id="spinOv" hidden>
   <div class="slot">
     <div class="slot-window"><div class="slot-reel" id="reel"></div></div>
-    <p class="slot-label">הבננה מסתובבת...</p>
+    <p class="slot-label">התות מסתובב...</p>
   </div>
 </div>
 
