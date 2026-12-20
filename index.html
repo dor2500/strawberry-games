@@ -38,6 +38,7 @@
     <p class="lead">כל המשחקים שבניתי, תרגמתי לעברית או החזרתי לחיים ב-4K. חלק משחקים ישר מכאן, את השאר מורידים מגיטהאב.</p>
     <div class="hero-cta">
       <button class="btn btn-big" id="spinBtn">🎲 בננה רולטה</button>
+      <button class="btn btn-ghost" id="trailerBtn">🎬 צפו בטריילר</button>
       <a class="btn btn-ghost" href="#monkey">🐒 שחקו בקוף הבננות</a>
     </div>
     <div class="stats">
@@ -109,6 +110,11 @@
     <div class="m-meta" id="mMeta"></div>
     <div class="m-actions" id="mActions"></div>
   </div>
+</dialog>
+
+<dialog id="trailer" class="trailer-dlg">
+  <button class="close" id="closeTrailer" aria-label="סגור">✕</button>
+  <video id="trailerVid" src="media/trailer.mp4" poster="media/trailer-poster.jpg" controls playsinline preload="none"></video>
 </dialog>
 
 <div class="spin-overlay" id="spinOv" hidden>

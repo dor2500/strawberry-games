@@ -246,3 +246,6 @@ footer .secret { opacity: .25; letter-spacing: .1em; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 #games, #monkey { scroll-margin-top: 70px; }
+
+dialog.trailer-dlg[open] { display: block; width: min(1200px, 94vw); background: #000; overflow: hidden; }
+.trailer-dlg video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }

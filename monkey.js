@@ -143,5 +143,6 @@
   c.addEventListener("pointermove", (e) => { if (window.monkeyPlaying && (e.buttons || e.pointerType !== "mouse")) st.target = toX(e); else if (window.monkeyPlaying && e.pointerType === "mouse") st.target = toX(e); });
   // pause when scrolled away
   new IntersectionObserver(([en]) => { if (!en.isIntersecting && window.monkeyPlaying) st.paused = true; }).observe(c);
+  window.__monkey = { get st() { return st; }, start };
   draw();
 })();

@@ -231,6 +231,13 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
   modal.addEventListener("close", () => history.replaceState(null, "", location.pathname));
 
+  // ---------- trailer ----------
+  const tr = $("#trailer"), tv = $("#trailerVid");
+  $("#trailerBtn").onclick = () => { tr.showModal(); tv.currentTime = 0; tv.play().catch(() => {}); };
+  $("#closeTrailer").onclick = () => tr.close();
+  tr.addEventListener("click", (e) => { if (e.target === tr) tr.close(); });
+  tr.addEventListener("close", () => tv.pause());
+
   // ---------- banana roulette (slot machine) ----------
   let spinning = false;
   $("#spinBtn").onclick = () => {
@@ -273,7 +280,7 @@
       return;
     }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if (typing || modal.open || window.monkeyPlaying) return;
+    if (typing || modal.open || tr.open || window.monkeyPlaying) return;
     if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
     else if (k === "r") $("#spinBtn").click();
   });
