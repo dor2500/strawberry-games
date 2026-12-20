@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחקי הבננה</title>
+<meta name="description" content="כל המשחקים והמודים של dor2500 במקום אחד: משחקים בדפדפן, מודים בעברית, רטרו ומקוריים.">
+<meta property="og:title" content="משחקי הבננה 🍌">
+<meta property="og:description" content="כל המשחקים והמודים של dor2500 במקום אחד.">
+<meta property="og:image" content="https://dor2500.github.io/banana-games/img/og.jpg">
+<meta name="theme-color" content="#16120a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#" id="logoBtn" title="לחצו על הבננה">
+    <span class="brand-banana">🍌</span>
+    <span>משחקי הבננה</span>
+  </a>
+  <nav>
+    <a href="#games">משחקים</a>
+    <a href="#monkey">קוף הבננות</a>
+    <span class="peels" title="בננות שנאספו באתר">🍌 <b id="peelCount">0</b></span>
+    <button class="icon-btn" id="muteBtn" aria-label="השתק צלילים" title="צלילים">🔊</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">הארקייד של dor2500</p>
+    <h1><span class="t1">משחקי</span> <span class="t2">הבננה</span></h1>
+    <p class="lead">כל המשחקים שבניתי, תרגמתי לעברית או החזרתי לחיים ב-4K. חלק משחקים ישר מכאן, את השאר מורידים מגיטהאב.</p>
+    <div class="hero-cta">
+      <button class="btn btn-big" id="spinBtn">🎲 בננה רולטה</button>
+      <a class="btn btn-ghost" href="#monkey">🐒 שחקו בקוף הבננות</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="games">0</b><span>משחקים</span></div>
+      <div><b data-count="play">0</b><span>בדפדפן</span></div>
+      <div><b data-count="mods">0</b><span>מודים בעברית</span></div>
+      <div><b data-count="stars">0</b><span>כוכבים בגיטהאב</span></div>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit">
+      <span class="big-banana" id="bigBanana">🍌</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<main id="games">
+  <div class="toolbar">
+    <div class="chips" id="cats" role="tablist"></div>
+    <div class="tools">
+      <select id="plat" aria-label="פלטפורמה"></select>
+      <label class="search"><span>🔍</span><input id="q" type="search" placeholder="חיפוש משחק ( / )" autocomplete="off"></label>
+    </div>
+  </div>
+  <p class="result-line" id="resultLine"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>אין כאן בננות. נסו חיפוש אחר 🍌</p>
+</main>
+
+<section class="monkey-sec" id="monkey">
+  <div class="monkey-info">
+    <h2>🐒 קוף הבננות</h2>
+    <p>משחק קטן ומקורי שנבנה במיוחד לאתר. תפסו בננות, התחמקו מקוקוסים ומבננות רקובות. בננת זהב שווה 5 נקודות, ואש ברצף מכפילה את הניקוד.</p>
+    <ul class="keys">
+      <li><kbd>←</kbd><kbd>→</kbd> או <kbd>A</kbd><kbd>D</kbd> לזוז</li>
+      <li>בטלפון: גוררים את האצבע</li>
+      <li><kbd>P</kbd> השהיה</li>
+    </ul>
+    <div class="best">שיא: <b id="bestScore">0</b></div>
+  </div>
+  <div class="monkey-stage">
+    <canvas id="mk" width="420" height="560"></canvas>
+    <div class="mk-overlay" id="mkOverlay">
+      <div class="mk-title">קוף הבננות</div>
+      <div class="mk-sub" id="mkSub">תפסו כמה שיותר בננות</div>
+      <button class="btn btn-big" id="mkStart">▶ התחל</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>נבנה עם 🍌 על ידי <a href="https://github.com/dor2500" target="_blank" rel="noopener">dor2500</a> · <a href="https://dor2500.github.io/">כל הפרויקטים</a></p>
+  <p class="fine">המודים הם מיזמי מעריצים לא רשמיים ואינם כוללים קבצי משחק. צריך עותק משלכם של המשחק המקורי.</p>
+  <p class="fine secret">רמז: ↑ ↑ ↓ ↓ ← → ← → B A</p>
+</footer>
+
+<dialog id="modal">
+  <button class="close" id="closeModal" aria-label="סגור">✕</button>
+  <div class="m-gallery">
+    <div class="m-main" id="mMain"></div>
+    <div class="m-thumbs" id="mThumbs"></div>
+  </div>
+  <div class="m-body">
+    <div class="m-head"><span class="m-emoji" id="mEmoji"></span><div><h3 id="mTitle"></h3><p class="m-en" id="mEn"></p></div></div>
+    <p id="mDesc"></p>
+    <div class="m-tags" id="mTags"></div>
+    <div class="m-meta" id="mMeta"></div>
+    <div class="m-actions" id="mActions"></div>
+  </div>
+</dialog>
+
+<div class="spin-overlay" id="spinOv" hidden>
+  <div class="slot">
+    <div class="slot-window"><div class="slot-reel" id="reel"></div></div>
+    <p class="slot-label">הבננה מסתובבת...</p>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="monkey.js"></script>
+</body>
+</html>
