@@ -34,3 +34,7 @@ python -m http.server 8000
 המודים הם מיזמי מעריצים לא רשמיים ואינם כוללים קבצי משחק.
 
 </div>
+
+## תנאי שימוש ופרטיות | Terms and Privacy
+
+[תנאי שימוש | Terms of Use](TERMS.md) · [מדיניות פרטיות | Privacy Policy](PRIVACY.md)
